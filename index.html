@@ -1,1 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Faceless Creator Toolkit — Free Tools, Workflows & Video Ideas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+/* ─── RESET & BASE ───────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080C14;
+  --bg2:#0D1220;
+  --bg3:#111827;
+  --surface:#151E2E;
+  --surface2:#1C2740;
+  --border:#1F2D45;
+  --border2:#243350;
+  --indigo:#6366F1;
+  --indigo-dim:#4F52C4;
+  --pink:#EC4899;
+  --pink-dim:#BE3B7C;
+  --amber:#F59E0B;
+  --teal:#14B8A6;
+  --green:#10B981;
+  --blue:#3B82F6;
+  --purple:#8B5CF6;
+  --red:#EF4444;
+  --text:#E2E8F0;
+  --text2:#94A3B8;
+  --text3:#64748B;
+  --white:#FFFFFF;
+  --radius:10px;
+  --glow:0 0 40px rgba(99,102,241,.12);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:15px;
+  line-height:1.6;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+input{font-family:inherit}
+img{display:block;max-width:100%}
 
+/* ─── NOISE TEXTURE OVERLAY ─────────────────────────────────────── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.4;
+}
+
+/* ─── LAYOUT ─────────────────────────────────────────────────────── */
+.container{max-width:1200px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+/* ─── NAV ────────────────────────────────────────────────────────── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(8,12,20,.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  max-width:1200px;margin:0 auto;padding:0 24px;
+  display:flex;align-items:center;gap:24px;height:60px;
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:16px;
+  color:var(--white);white-space:nowrap;
+  display:flex;align-items:center;gap:8px;
+}
+.nav-logo span{color:var(--indigo)}
+.nav-links{
+  display:flex;gap:4px;align-items:center;flex:1;
+  overflow-x:auto;scrollbar-width:none;
+}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-link{
+  font-size:12px;font-weight:500;color:var(--text2);
+  padding:6px 12px;border-radius:6px;white-space:nowrap;
+  transition:all .2s;
+}
+.nav-link:hover{color:var(--text);background:var(--surface)}
+.nav-link.active{color:var(--indigo);background:rgba(99,102,241,.1)}
+.nav-actions{display:flex;gap:8px;align-items:center;margin-left:auto;flex-shrink:0}
+.btn-bookmark-count{
+  font-size:11px;font-weight:600;color:var(--amber);
+  background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);
+  padding:4px 10px;border-radius:20px;
+  display:flex;align-items:center;gap:5px;
+}
+.btn-sm{
+  font-size:12px;font-weight:600;
+  padding:7px 14px;border-radius:8px;
+  background:var(--indigo);color:#fff;
+  transition:all .2s;
+}
+.btn-sm:hover{background:var(--indigo-dim);transform:translateY(-1px)}
+
+/* ─── HERO ───────────────────────────────────────────────────────── */
+.hero{
+  padding:80px 0 64px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero-glow{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:600px;height:300px;
+  background:radial-gradient(ellipse at center,rgba(99,102,241,.18) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--indigo);background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.25);
+  padding:5px 14px;border-radius:20px;margin-bottom:24px;
+}
+.hero h1{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(32px,6vw,64px);line-height:1.05;
+  color:var(--white);margin-bottom:20px;
+  letter-spacing:-.02em;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--indigo),var(--pink));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero p{
+  font-size:17px;color:var(--text2);max-width:620px;margin:0 auto 36px;line-height:1.7;
+}
+.hero-stats{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:40px;
+}
+.stat-pill{
+  display:flex;align-items:center;gap:8px;
+  background:var(--surface);border:1px solid var(--border);
+  padding:10px 18px;border-radius:40px;
+  font-size:13px;font-weight:500;
+}
+.stat-pill strong{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--white)}
+.hero-search{
+  max-width:560px;margin:0 auto;position:relative;
+}
+.hero-search input{
+  width:100%;background:var(--surface);border:1px solid var(--border2);
+  color:var(--text);padding:14px 20px 14px 48px;border-radius:12px;
+  font-size:15px;outline:none;transition:all .2s;
+}
+.hero-search input::placeholder{color:var(--text3)}
+.hero-search input:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(99,102,241,.15)}
+.search-icon{
+  position:absolute;left:16px;top:50%;transform:translateY(-50%);
+  color:var(--text3);pointer-events:none;font-size:16px;
+}
+.search-clear{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  color:var(--text3);font-size:20px;display:none;
+  transition:color .2s;background:none;border:none;cursor:pointer;
+}
+.search-clear:hover{color:var(--text)}
+
+/* ─── SECTIONS ───────────────────────────────────────────────────── */
+.section{padding:60px 0}
+.section-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:36px;flex-wrap:wrap;gap:16px;
+}
+.section-title-block{}
+.section-eyebrow{
+  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:6px;display:flex;align-items:center;gap:6px;
+}
+.section-eyebrow.pink{color:var(--pink)}
+.section-eyebrow.amber{color:var(--amber)}
+.section-eyebrow.teal{color:var(--teal)}
+.section-h2{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(22px,3vw,32px);
+  color:var(--white);letter-spacing:-.02em;
+}
+.section-desc{color:var(--text2);font-size:14px;margin-top:6px;max-width:480px}
+
+/* ─── FILTER TABS ────────────────────────────────────────────────── */
+.filter-bar{
+  display:flex;gap:6px;flex-wrap:wrap;margin-bottom:28px;
+}
+.filter-btn{
+  font-size:12px;font-weight:600;padding:7px 14px;border-radius:8px;
+  border:1px solid var(--border);color:var(--text2);background:var(--surface);
+  transition:all .2s;white-space:nowrap;
+}
+.filter-btn:hover{border-color:var(--border2);color:var(--text)}
+.filter-btn.active{background:var(--indigo);border-color:var(--indigo);color:#fff}
+
+/* ─── TOOL GRID ──────────────────────────────────────────────────── */
+.tools-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+  gap:16px;
+}
+.tool-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px;position:relative;overflow:hidden;
+  transition:border-color .2s,transform .2s,box-shadow .2s;
+}
+.tool-card:hover{
+  border-color:var(--border2);transform:translateY(-2px);
+  box-shadow:var(--glow);
+}
+.tool-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--card-accent,var(--indigo));opacity:.7;
+}
+.tool-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.tool-meta{}
+.tool-num{
+  font-family:'DM Mono',monospace;font-size:10px;font-weight:500;
+  color:var(--text3);margin-bottom:4px;
+}
+.tool-name-row{display:flex;align-items:center;gap:8px}
+.tool-name{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:17px;
+  color:var(--white);
+}
+.tool-name a{
+  color:inherit;text-decoration:none;border-bottom:1px solid rgba(99,102,241,.3);
+  transition:border-color .2s,color .2s;
+}
+.tool-name a:hover{color:var(--indigo);border-color:var(--indigo)}
+.tool-link-icon{font-size:11px;color:var(--text3);transition:color .2s}
+.tool-name a:hover + .tool-link-icon{color:var(--indigo)}
+.tool-category-badge{
+  font-size:10px;font-weight:600;letter-spacing:.05em;
+  padding:3px 9px;border-radius:20px;white-space:nowrap;flex-shrink:0;
+  border:1px solid;margin-top:2px;
+}
+.tool-desc{
+  font-size:13px;color:var(--text2);line-height:1.5;margin-bottom:14px;
+}
+.tool-ideas-label{
+  font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:8px;
+}
+.tool-ideas{list-style:none;display:flex;flex-direction:column;gap:5px}
+.tool-ideas li{
+  font-size:12.5px;color:var(--text);line-height:1.45;
+  display:flex;gap:8px;align-items:flex-start;
+}
+.idea-num{
+  font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);
+  min-width:14px;padding-top:2px;
+}
+.bookmark-btn{
+  position:absolute;top:16px;right:16px;
+  width:30px;height:30px;border-radius:8px;
+  background:var(--bg3);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;transition:all .2s;color:var(--text3);
+}
+.bookmark-btn:hover{border-color:var(--amber);color:var(--amber);background:rgba(245,158,11,.1)}
+.bookmark-btn.saved{color:var(--amber);border-color:var(--amber);background:rgba(245,158,11,.1)}
+
+/* ─── COMBO GRID ─────────────────────────────────────────────────── */
+.combo-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px;position:relative;overflow:hidden;
+  transition:border-color .2s,transform .2s,box-shadow .2s;
+}
+.combo-card:hover{
+  border-color:var(--border2);transform:translateY(-2px);
+  box-shadow:0 0 40px rgba(236,72,153,.08);
+}
+.combo-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--pink),var(--purple));opacity:.8;
+}
+.combo-num{
+  font-family:'DM Mono',monospace;font-size:10px;font-weight:500;
+  color:var(--text3);margin-bottom:6px;
+}
+.combo-pills{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.combo-pill{
+  font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;
+  background:rgba(236,72,153,.1);border:1px solid rgba(236,72,153,.2);
+  color:var(--pink);
+}
+.combo-purpose{
+  font-size:13px;color:var(--text2);line-height:1.5;margin-bottom:14px;
+  font-style:italic;
+  border-left:2px solid rgba(236,72,153,.3);padding-left:10px;
+}
+
+/* ─── ROADMAP ────────────────────────────────────────────────────── */
+.roadmap-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:16px;
+}
+.roadmap-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:24px;position:relative;overflow:hidden;
+}
+.roadmap-step-num{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:48px;
+  color:var(--indigo);opacity:.15;position:absolute;top:12px;right:16px;
+  line-height:1;
+}
+.roadmap-icon{font-size:28px;margin-bottom:12px}
+.roadmap-card h3{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:16px;
+  color:var(--white);margin-bottom:8px;
+}
+.roadmap-card p{font-size:13px;color:var(--text2);line-height:1.6}
+.roadmap-card ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:5px}
+.roadmap-card ul li{
+  font-size:12.5px;color:var(--text2);
+  display:flex;align-items:flex-start;gap:7px;
+}
+.roadmap-card ul li::before{content:'→';color:var(--indigo);font-size:11px;margin-top:2px;flex-shrink:0}
+
+/* ─── CHECKLIST ──────────────────────────────────────────────────── */
+.checklist-wrapper{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;
+}
+.checklist-header{
+  background:var(--bg3);border-bottom:1px solid var(--border);
+  padding:20px 24px;display:flex;align-items:center;justify-content:space-between;
+}
+.checklist-header h3{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:18px;color:var(--white);
+}
+.checklist-progress{
+  display:flex;align-items:center;gap:10px;
+  font-size:12px;color:var(--text2);
+}
+.progress-bar{
+  width:120px;height:6px;background:var(--border);border-radius:3px;overflow:hidden;
+}
+.progress-fill{
+  height:100%;background:linear-gradient(90deg,var(--teal),var(--green));
+  border-radius:3px;transition:width .4s;
+}
+.checklist-body{padding:24px}
+.checklist-section-title{
+  font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:12px;margin-top:20px;
+}
+.checklist-section-title:first-child{margin-top:0}
+.checklist-items{display:flex;flex-direction:column;gap:8px;margin-bottom:4px}
+.checklist-item{
+  display:flex;align-items:flex-start;gap:12px;
+  background:var(--bg2);border:1px solid var(--border);border-radius:8px;
+  padding:12px 14px;cursor:pointer;transition:all .2s;
+}
+.checklist-item:hover{border-color:var(--border2)}
+.checklist-item.checked{opacity:.55}
+.checklist-item.checked .ci-text{text-decoration:line-through;color:var(--text3)}
+.ci-checkbox{
+  width:18px;height:18px;min-width:18px;border-radius:5px;
+  border:2px solid var(--border2);background:none;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;margin-top:1px;font-size:11px;
+}
+.checklist-item.checked .ci-checkbox{
+  background:var(--teal);border-color:var(--teal);color:#fff;
+}
+.ci-text{font-size:13px;color:var(--text);line-height:1.4}
+.ci-tag{
+  font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;margin-left:auto;
+  flex-shrink:0;white-space:nowrap;
+}
+.tag-free{background:rgba(16,185,129,.12);color:var(--green);border:1px solid rgba(16,185,129,.2)}
+.tag-day1{background:rgba(99,102,241,.12);color:var(--indigo);border:1px solid rgba(99,102,241,.2)}
+.tag-week1{background:rgba(245,158,11,.12);color:var(--amber);border:1px solid rgba(245,158,11,.2)}
+.checklist-footer{
+  padding:16px 24px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+}
+.btn-reset{
+  font-size:12px;font-weight:600;color:var(--text3);
+  padding:7px 14px;border-radius:8px;border:1px solid var(--border);
+  transition:all .2s;background:none;
+}
+.btn-reset:hover{border-color:var(--border2);color:var(--text)}
+.btn-download{
+  font-size:13px;font-weight:600;
+  padding:9px 20px;border-radius:8px;
+  background:linear-gradient(135deg,var(--teal),var(--green));
+  color:#fff;transition:all .2s;border:none;cursor:pointer;
+}
+.btn-download:hover{opacity:.9;transform:translateY(-1px)}
+
+/* ─── YOUTUBE SETUP ──────────────────────────────────────────────── */
+.yt-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:16px;
+}
+.yt-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px;
+}
+.yt-icon{
+  width:44px;height:44px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;margin-bottom:14px;
+}
+.yt-card h3{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:15px;
+  color:var(--white);margin-bottom:8px;
+}
+.yt-card p{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:10px}
+.yt-tips{list-style:none;display:flex;flex-direction:column;gap:5px}
+.yt-tips li{
+  font-size:12.5px;color:var(--text2);display:flex;gap:7px;align-items:flex-start;
+}
+.yt-tips li::before{
+  content:'◆';color:var(--amber);font-size:8px;margin-top:4px;flex-shrink:0;
+}
+
+/* ─── BOOKMARKS PANEL ────────────────────────────────────────────── */
+.bookmarks-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;
+  display:none;align-items:center;justify-content:flex-end;
+  backdrop-filter:blur(4px);
+}
+.bookmarks-overlay.open{display:flex}
+.bookmarks-panel{
+  width:420px;max-width:95vw;height:100vh;
+  background:var(--bg2);border-left:1px solid var(--border);
+  display:flex;flex-direction:column;
+  animation:slideIn .3s ease;
+}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.bookmarks-panel-header{
+  padding:20px 24px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.bookmarks-panel-header h2{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:18px;color:var(--white);
+}
+.close-panel{
+  width:32px;height:32px;border-radius:8px;
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text2);font-size:18px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.close-panel:hover{color:var(--white);border-color:var(--border2)}
+.bookmarks-list{flex:1;overflow-y:auto;padding:16px 24px;display:flex;flex-direction:column;gap:10px}
+.bookmark-item{
+  background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+}
+.bookmark-item-name{font-weight:600;font-size:14px;color:var(--white);margin-bottom:3px}
+.bookmark-item-type{font-size:11px;color:var(--text3)}
+.remove-bookmark{
+  color:var(--text3);font-size:16px;flex-shrink:0;
+  transition:color .2s;background:none;border:none;cursor:pointer;
+}
+.remove-bookmark:hover{color:var(--red)}
+.bookmarks-empty{text-align:center;padding:40px 20px;color:var(--text3);font-size:14px}
+
+/* ─── NO RESULTS ─────────────────────────────────────────────────── */
+.no-results{
+  text-align:center;padding:60px 20px;
+  color:var(--text3);font-size:15px;grid-column:1/-1;
+}
+
+/* ─── DIVIDER ────────────────────────────────────────────────────── */
+.section-divider{
+  height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);
+  margin:0;
+}
+
+/* ─── FOOTER ─────────────────────────────────────────────────────── */
+footer{
+  border-top:1px solid var(--border);padding:40px 0;
+  text-align:center;color:var(--text3);font-size:13px;
+}
+footer strong{color:var(--text2)}
+
+/* ─── SCROLLBAR ──────────────────────────────────────────────────── */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ─── CATEGORY COLOR MAP ─────────────────────────────────────────── */
+.cat-website{--card-accent:#6366F1}
+.cat-website .tool-category-badge{color:#6366F1;border-color:rgba(99,102,241,.3);background:rgba(99,102,241,.08)}
+.cat-design{--card-accent:#EC4899}
+.cat-design .tool-category-badge{color:#EC4899;border-color:rgba(236,72,153,.3);background:rgba(236,72,153,.08)}
+.cat-ai{--card-accent:#F59E0B}
+.cat-ai .tool-category-badge{color:#F59E0B;border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.08)}
+.cat-productivity{--card-accent:#10B981}
+.cat-productivity .tool-category-badge{color:#10B981;border-color:rgba(16,185,129,.3);background:rgba(16,185,129,.08)}
+.cat-video{--card-accent:#3B82F6}
+.cat-video .tool-category-badge{color:#3B82F6;border-color:rgba(59,130,246,.3);background:rgba(59,130,246,.08)}
+.cat-coding{--card-accent:#8B5CF6}
+.cat-coding .tool-category-badge{color:#8B5CF6;border-color:rgba(139,92,246,.3);background:rgba(139,92,246,.08)}
+.cat-marketing{--card-accent:#EF4444}
+.cat-marketing .tool-category-badge{color:#EF4444;border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.08)}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────────── */
+@media(max-width:640px){
+  .tools-grid,.combo-grid,.roadmap-grid,.yt-grid{grid-template-columns:1fr}
+  .section-header{flex-direction:column;align-items:flex-start}
+  .hero{padding:48px 0 40px}
+  .hero h1{font-size:32px}
+}
+.combo-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+  gap:16px;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">🎬 <span>Faceless</span>Creator</div>
+    <div class="nav-links">
+      <a class="nav-link" href="#start">Start Here</a>
+      <a class="nav-link" href="#tools">50 Tools</a>
+      <a class="nav-link" href="#combos">50 Combos</a>
+      <a class="nav-link" href="#checklist">Checklist</a>
+      <a class="nav-link" href="#youtube">YT Setup</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-bookmark-count" onclick="openBookmarks()">
+        🔖 <span id="bookmark-count">0</span> saved
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="hero-badge">🎬 Faceless YouTube Creator Toolkit</div>
+    <h1>Every Free Tool.<br/><em>Every Workflow.</em><br/>240+ Video Ideas.</h1>
+    <p>The complete resource for faceless creators building channels around web design, AI tools, small business marketing, and digital workflows. No camera needed.</p>
+    <div class="hero-stats">
+      <div class="stat-pill"><strong>50</strong>&nbsp;Free Tools</div>
+      <div class="stat-pill"><strong>200</strong>&nbsp;Tool Video Ideas</div>
+      <div class="stat-pill"><strong>50</strong>&nbsp;Workflow Combos</div>
+      <div class="stat-pill"><strong>200</strong>&nbsp;Combo Video Ideas</div>
+      <div class="stat-pill"><strong>100%</strong>&nbsp;Free Stack</div>
+    </div>
+    <div class="hero-search">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="global-search" placeholder="Search tools, combos, video ideas…" oninput="handleSearch(this.value)"/>
+      <button class="search-clear" id="search-clear" onclick="clearSearch()">×</button>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- START HERE ROADMAP -->
+<section class="section" id="start">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-title-block">
+        <div class="section-eyebrow">🗺️ Step-by-Step</div>
+        <h2 class="section-h2">Start Here: Your Roadmap</h2>
+        <p class="section-desc">Follow these phases to go from zero to a monetizable faceless channel.</p>
+      </div>
+    </div>
+    <div class="roadmap-grid" id="roadmap-grid"></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- TOOLS SECTION -->
+<section class="section" id="tools">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-title-block">
+        <div class="section-eyebrow">📦 Section 1</div>
+        <h2 class="section-h2">50 Free Tools & Websites</h2>
+        <p class="section-desc">4 specific, faceless video ideas for each tool. Click any tool name to visit it.</p>
+      </div>
+    </div>
+    <div class="filter-bar" id="tools-filter"></div>
+    <div class="tools-grid" id="tools-grid"></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- COMBOS SECTION -->
+<section class="section" id="combos">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-title-block">
+        <div class="section-eyebrow pink">⚡ Section 2</div>
+        <h2 class="section-h2">50 Workflow Combos</h2>
+        <p class="section-desc">Powerful tool stacks with real-world purposes and 4 video ideas each.</p>
+      </div>
+    </div>
+    <div class="combo-grid" id="combos-grid"></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CHECKLIST -->
+<section class="section" id="checklist">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-title-block">
+        <div class="section-eyebrow teal">✅ Quick-Start</div>
+        <h2 class="section-h2">Channel Launch Checklist</h2>
+        <p class="section-desc">Check off each step as you go. Progress is saved in your browser.</p>
+      </div>
+    </div>
+    <div class="checklist-wrapper">
+      <div class="checklist-header">
+        <h3>🚀 Faceless Channel Launch Checklist</h3>
+        <div class="checklist-progress">
+          <span id="checklist-done">0</span>/<span id="checklist-total">0</span> done
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+      <div class="checklist-body" id="checklist-body"></div>
+      <div class="checklist-footer">
+        <button class="btn-reset" onclick="resetChecklist()">Reset All</button>
+        <button class="btn-download" onclick="downloadChecklist()">⬇ Download PDF</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- YOUTUBE SETUP -->
+<section class="section" id="youtube">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-title-block">
+        <div class="section-eyebrow amber">📺 YouTube Setup</div>
+        <h2 class="section-h2">Channel Setup Tips</h2>
+        <p class="section-desc">Everything you need to set up a faceless channel that looks professional from day one.</p>
+      </div>
+    </div>
+    <div class="yt-grid" id="yt-grid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>Built for <strong>faceless YouTube creators</strong> — web design, AI workflows, small business, digital products.<br/>
+    All tools listed are free or freemium. No affiliates. No paid placements.</p>
+  </div>
+</footer>
+
+<!-- BOOKMARKS PANEL -->
+<div class="bookmarks-overlay" id="bookmarks-overlay" onclick="closeBookmarksOnBg(event)">
+  <div class="bookmarks-panel">
+    <div class="bookmarks-panel-header">
+      <h2>🔖 Saved Items</h2>
+      <button class="close-panel" onclick="closeBookmarks()">×</button>
+    </div>
+    <div class="bookmarks-list" id="bookmarks-list"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════
+const TOOLS = [
+  // ── WEBSITE BUILDERS ──
+  {id:"t01",num:"01",name:"Carrd",url:"https://carrd.co",cat:"Website Builders",catClass:"cat-website",
+   desc:"Drag-and-drop one-page website builder with free hosting and dozens of clean templates.",
+   ideas:["How to Build a Free One-Page Portfolio in 20 Min Using Carrd","Carrd vs. Linktree: Which Free Link-in-Bio Page Is Better?","5 Carrd Templates You Can Customize Step-by-Step for Free","How to Add a Contact Form and Email Signup to Your Carrd Site"]},
+  {id:"t02",num:"02",name:"Framer",url:"https://framer.com",cat:"Website Builders",catClass:"cat-website",
+   desc:"Visual website builder with AI layout generation and free hosting for one site.",
+   ideas:["Build a Stunning Portfolio With Framer's AI Feature for Free","How to Publish a Free Business Website in Framer in 30 Min","Framer Free Plan: What You Actually Get (And What's Locked)","How to Add Scroll Animations to Your Framer Website Without Code"]},
+  {id:"t03",num:"03",name:"Google Sites",url:"https://sites.google.com",cat:"Website Builders",catClass:"cat-website",
+   desc:"Google's free website builder integrated directly with Drive, Docs, and Forms.",
+   ideas:["Build a Free Business Website With Google Sites in 2024","How to Embed Google Forms, Maps, and Calendars into Google Sites","Google Sites vs. Carrd: Which Free Builder Should You Use?","Build a Free Client Portal Using Google Sites and Drive"]},
+  {id:"t04",num:"04",name:"Webflow",url:"https://webflow.com",cat:"Website Builders",catClass:"cat-website",
+   desc:"Professional-grade visual website builder — free plan includes two projects.",
+   ideas:["Webflow Free Plan: Build Your First Responsive Website Step-by-Step","How to Use Webflow's Free CMS for a Blog Without Paying Anything","Webflow vs. Framer: Comparing Two Free Visual Website Builders","Build a Converting Landing Page in Webflow's Free Plan"]},
+  {id:"t05",num:"05",name:"Typedream",url:"https://typedream.com",cat:"Website Builders",catClass:"cat-website",
+   desc:"A minimal, Notion-style website builder with a generous free plan and beautiful defaults.",
+   ideas:["Build a Minimalist Portfolio With Typedream for Free in 15 Min","Typedream vs. Carrd: Which Minimal Website Builder Is Better?","How to Create a Free Link-in-Bio Page Using Typedream","Typedream Tutorial for Beginners: Your First Website in One Sitting"]},
+  {id:"t06",num:"06",name:"Dorik",url:"https://dorik.com",cat:"Website Builders",catClass:"cat-website",
+   desc:"AI-powered no-code website builder with a free plan and built-in CMS for blogs.",
+   ideas:["Dorik AI Website Builder: Generate a Site From a Prompt for Free","How to Build a Free Blog With Dorik's No-Code CMS (Step-by-Step)","Dorik vs. Webflow: Which Free Website Builder Has More Features?","Build a Free Business Directory Page Using Dorik's CMS"]},
+
+  // ── DESIGN TOOLS ──
+  {id:"t07",num:"07",name:"Canva",url:"https://canva.com",cat:"Design Tools",catClass:"cat-design",
+   desc:"Versatile drag-and-drop design tool for social media graphics, presentations, and more.",
+   ideas:["Design a Professional Logo for Free in Canva (No Design Skills)","Canva Free vs. Pro: Every Feature You're Missing","Create an Instagram Content Calendar Template in Canva","Turn a Canva Template into a Sellable Digital Product in 1 Hour"]},
+  {id:"t08",num:"08",name:"Adobe Express",url:"https://express.adobe.com",cat:"Design Tools",catClass:"cat-design",
+   desc:"Adobe's free design tool with built-in stock photos, fonts, and one-click templates.",
+   ideas:["Make YouTube Thumbnails for Free Using Adobe Express","Adobe Express vs. Canva: Which Free Design Tool Wins?","Remove Image Backgrounds for Free With Adobe Express","Design a 30-Day Social Media Pack Using Adobe Express Templates"]},
+  {id:"t09",num:"09",name:"Figma",url:"https://figma.com",cat:"Design Tools",catClass:"cat-design",
+   desc:"Professional UI/UX design and prototyping tool with a generous free tier for 3 projects.",
+   ideas:["Design a Mobile App Screen in Figma as a Complete Beginner","Use Figma's Free Community Templates to Build Real Projects","Create a Clickable Website Prototype in Figma Without Code","Hand Off a Design to a Developer Using Figma's Free Inspect Tool"]},
+  {id:"t10",num:"10",name:"Penpot",url:"https://penpot.app",cat:"Design Tools",catClass:"cat-design",
+   desc:"Open-source, browser-based design tool — a completely free alternative to Figma.",
+   ideas:["Penpot Tutorial: Design Your First UI Screen for Free","Penpot vs. Figma Free Plan: Which Should Beginners Use?","Build a Landing Page Wireframe in Penpot Step-by-Step","Export Developer-Ready Design Assets from Penpot for Free"]},
+  {id:"t11",num:"11",name:"Photopea",url:"https://photopea.com",cat:"Design Tools",catClass:"cat-design",
+   desc:"Free browser-based image editor that runs exactly like Photoshop — no download needed.",
+   ideas:["Edit Photos Like Photoshop for Free in Your Browser (Photopea)","Remove Backgrounds and Create Transparent PNGs in Photopea","Design a YouTube Thumbnail From Scratch Using Only Photopea","Photopea vs. Photoshop: Can the Free Tool Really Replace Adobe?"]},
+  {id:"t12",num:"12",name:"Looka",url:"https://looka.com",cat:"Design Tools",catClass:"cat-design",
+   desc:"AI-powered logo maker that generates brand kits, business cards, and social assets.",
+   ideas:["Generate a Professional Logo in 5 Min Using Looka AI for Free","Looka vs. Canva Logo Maker: Which AI Tool Designs Better Logos?","How to Use Looka to Create a Full Brand Identity for a Client","Looka Brand Kit Walkthrough: What You Get on the Free Plan"]},
+
+  // ── AI TOOLS ──
+  {id:"t13",num:"13",name:"ChatGPT",url:"https://chat.openai.com",cat:"AI Tools",catClass:"cat-ai",
+   desc:"OpenAI's conversational AI for writing, brainstorming, coding help, and content creation.",
+   ideas:["10 ChatGPT Prompts Every Small Business Owner Should Use","Write a Full Website's Copy in 20 Minutes Using ChatGPT","Use ChatGPT Free to Build a 90-Day Social Media Content Plan","ChatGPT for Freelancers: Write Client Proposals + Contracts With AI"]},
+  {id:"t14",num:"14",name:"Google Gemini",url:"https://gemini.google.com",cat:"AI Tools",catClass:"cat-ai",
+   desc:"Google's AI assistant integrated with Gmail, Docs, and Search for free productivity.",
+   ideas:["Gemini in Google Docs: Write and Edit Content for Free","Gemini vs. ChatGPT Free: Side-by-Side Comparison for Creators","Use Gemini to Summarize Long YouTube Videos and Research Papers","Build a Complete Marketing Plan Using Only Google Gemini"]},
+  {id:"t15",num:"15",name:"Perplexity AI",url:"https://perplexity.ai",cat:"AI Tools",catClass:"cat-ai",
+   desc:"AI-powered search engine that provides sourced, real-time answers to research questions.",
+   ideas:["Research Any Topic in Minutes Using Perplexity AI (For Free)","Perplexity AI vs. ChatGPT: Which Is Better for Research?","Find YouTube Video Ideas With Real Sources Using Perplexity","Build a Niche Research Database Using Perplexity AI for Free"]},
+  {id:"t16",num:"16",name:"Gamma.app",url:"https://gamma.app",cat:"AI Tools",catClass:"cat-ai",
+   desc:"AI tool that auto-generates polished presentations, docs, and web pages from a prompt.",
+   ideas:["Create a Full Presentation in 5 Minutes Using Gamma AI","Gamma AI vs. Canva Presentations: Which Looks More Professional?","Turn a Blog Post into a Presentation Using Gamma for Free","Use Gamma to Create a Pitch Deck for a Client or Business Idea"]},
+  {id:"t17",num:"17",name:"Ideogram AI",url:"https://ideogram.ai",cat:"AI Tools",catClass:"cat-ai",
+   desc:"AI image generator that excels at creating images with accurate, readable text inside them.",
+   ideas:["Generate Free Logo Concepts Using Ideogram AI (Text in Images!)","Ideogram AI vs. Canva AI: Which Makes Better Marketing Graphics?","Make Custom YouTube Thumbnails Using Ideogram AI for Free","5 Ways to Use Ideogram AI for Social Media Graphics Without Photoshop"]},
+  {id:"t18",num:"18",name:"ElevenLabs",url:"https://elevenlabs.io",cat:"AI Tools",catClass:"cat-ai",
+   desc:"AI voice cloning and text-to-speech platform for generating natural-sounding voiceovers.",
+   ideas:["Add a Professional AI Voiceover to Your Videos Free With ElevenLabs","ElevenLabs Free Tier: How Many Characters Do You Get Per Month?","Create a Faceless YouTube Channel Using ElevenLabs AI Voices","ElevenLabs vs. Murf AI: Which Free AI Voice Sounds More Natural?"]},
+  {id:"t19",num:"19",name:"Claude AI",url:"https://claude.ai",cat:"AI Tools",catClass:"cat-ai",
+   desc:"Anthropic's AI assistant — excellent for long-form writing, analysis, and complex instructions.",
+   ideas:["Claude vs. ChatGPT: Which AI Is Better for Content Creators?","How to Write a Full eBook Outline Using Claude AI for Free","Use Claude to Write Video Scripts That Actually Sound Natural","Claude AI for Freelancers: Draft Client Deliverables 3x Faster"]},
+  {id:"t20",num:"20",name:"Runway ML",url:"https://runwayml.com",cat:"AI Tools",catClass:"cat-ai",
+   desc:"AI-powered video generation and editing platform with a free plan for short clips.",
+   ideas:["Generate AI B-Roll Footage for Free Using Runway ML","Runway ML Free Plan Explained: What Can You Actually Make?","How to Remove Video Backgrounds With Runway ML for Free","Add AI-Generated Visuals to Your Faceless Videos Using Runway"]},
+
+  // ── PRODUCTIVITY TOOLS ──
+  {id:"t21",num:"21",name:"Notion",url:"https://notion.so",cat:"Productivity Tools",catClass:"cat-productivity",
+   desc:"All-in-one workspace for notes, databases, project management, and team wikis.",
+   ideas:["Build a Complete Freelance CMS in Notion for Free","Create a Content Calendar in Notion That Actually Works","Notion Beginner Tutorial: Set Up Your Second Brain in 30 Min","How to Build and Sell a Notion Template as a Digital Product"]},
+  {id:"t22",num:"22",name:"Trello",url:"https://trello.com",cat:"Productivity Tools",catClass:"cat-productivity",
+   desc:"Visual Kanban-style project management board with powerful free plan for small teams.",
+   ideas:["Set Up a Freelance Project Tracker in Trello for Free","Trello vs. Notion: Which Free Tool Is Better for Solo Creators?","Manage a 90-Day Content Plan Using Trello Boards","Build a Client Onboarding Workflow in Trello With Automation"]},
+  {id:"t23",num:"23",name:"Airtable",url:"https://airtable.com",cat:"Productivity Tools",catClass:"cat-productivity",
+   desc:"Spreadsheet-database hybrid for organizing complex data with flexible views and automations.",
+   ideas:["Build a Free CRM for Your Freelance Business Using Airtable","Airtable for Beginners: Create Your First Database in 20 Min","Track YouTube Video Production From Idea to Upload in Airtable","Airtable Free Plan Limits: What You Can and Can't Do"]},
+  {id:"t24",num:"24",name:"Google Workspace",url:"https://workspace.google.com",cat:"Productivity Tools",catClass:"cat-productivity",
+   desc:"Google's suite of free tools: Docs, Sheets, Slides, Forms, Drive, and Calendar.",
+   ideas:["Build a Free Small Business System Using Google Workspace","Google Sheets for Freelancers: 10 Formulas You Must Know","Create a Client Invoice Template in Google Docs for Free","Build an Automatic Lead Tracker Using Google Sheets + Forms"]},
+  {id:"t25",num:"25",name:"Obsidian",url:"https://obsidian.md",cat:"Productivity Tools",catClass:"cat-productivity",
+   desc:"Free local-first note-taking app with a knowledge graph, plugins, and powerful linking.",
+   ideas:["Build Your Content Strategy Knowledge Base in Obsidian for Free","Obsidian for Beginners: Link Your Notes Like a Second Brain","Obsidian vs. Notion: Which Free Tool Is Better for Knowledge Work?","Use Obsidian to Plan and Research Every YouTube Video You Make"]},
+  {id:"t26",num:"26",name:"Cron / Notion Calendar",url:"https://calendar.notion.so",cat:"Productivity Tools",catClass:"cat-productivity",
+   desc:"Notion's powerful calendar app for scheduling, time blocking, and workflow planning.",
+   ideas:["Plan Your Entire Content Month With Notion Calendar for Free","How to Time-Block Your Workweek as a Solo Creator (Full Tutorial)","Notion Calendar vs. Google Calendar: Which Is Better for Creators?","Set Up a Content Production Schedule in Notion Calendar"]},
+
+  // ── VIDEO & PHOTO EDITING ──
+  {id:"t27",num:"27",name:"CapCut Web",url:"https://www.capcut.com",cat:"Video & Photo Editing",catClass:"cat-video",
+   desc:"Free browser-based video editor with AI auto-captions, background removal, and templates.",
+   ideas:["Edit a YouTube Tutorial Video Free Using CapCut Web (Full Guide)","CapCut Auto-Captions: Add Subtitles to Any Video in 2 Minutes","Remove Video Backgrounds for Free Using CapCut's AI Tool","CapCut vs. DaVinci Resolve: Which Editor Should Beginners Use?"]},
+  {id:"t28",num:"28",name:"DaVinci Resolve",url:"https://www.blackmagicdesign.com/products/davinciresolve",cat:"Video & Photo Editing",catClass:"cat-video",
+   desc:"Professional-grade video editing software with a fully featured, completely free version.",
+   ideas:["DaVinci Resolve for Beginners: Edit Your First Video in 30 Min","Color Grade a Screen Recording in DaVinci Resolve for Free","DaVinci Resolve Free vs. Paid: Every Feature That's Locked","Export YouTube-Ready Videos From DaVinci Resolve (Best Settings)"]},
+  {id:"t29",num:"29",name:"Clipchamp",url:"https://clipchamp.com",cat:"Video & Photo Editing",catClass:"cat-video",
+   desc:"Microsoft's free, browser-based video editor built into Windows with simple tools.",
+   ideas:["Edit and Export a Screen-Recording Tutorial in Clipchamp for Free","Clipchamp Free Plan: Features vs. What's Locked (Full Review)","Add Text, Music, and Transitions to Any Video Using Clipchamp","Clipchamp vs. CapCut: Which Free Browser Editor Wins?"]},
+  {id:"t30",num:"30",name:"Kdenlive",url:"https://kdenlive.org",cat:"Video & Photo Editing",catClass:"cat-video",
+   desc:"Powerful open-source video editor for desktop — a free Premiere alternative with pro features.",
+   ideas:["Kdenlive for Beginners: Edit Your First Tutorial Video for Free","Kdenlive vs. DaVinci Resolve Free: Which Is Better for New Editors?","How to Add Transitions and Effects in Kdenlive (Step-by-Step)","Export YouTube Tutorial Videos From Kdenlive at the Perfect Quality"]},
+  {id:"t31",num:"31",name:"Descript",url:"https://www.descript.com",cat:"Video & Photo Editing",catClass:"cat-video",
+   desc:"Edit video by editing a transcript — free plan includes basic transcription and editing.",
+   ideas:["Edit a Video Like a Document Using Descript for Free","Descript Free Plan: What Can You Actually Do Without Paying?","Use Descript to Auto-Remove All Filler Words From Your Videos","Descript vs. CapCut: Which AI Video Editor Is Better for Creators?"]},
+
+  // ── CODING TOOLS ──
+  {id:"t32",num:"32",name:"CodePen",url:"https://codepen.io",cat:"Coding Tools",catClass:"cat-coding",
+   desc:"Browser-based code editor and social platform for building and sharing HTML/CSS/JS snippets.",
+   ideas:["Build Your First Webpage in CodePen (No Software Required)","5 CSS Animations to Copy from CodePen for Any Website","Use CodePen to Practice Coding Without Installing Anything","CodePen for Beginners: Fork, Edit, and Share Code Projects"]},
+  {id:"t33",num:"33",name:"Replit",url:"https://replit.com",cat:"Coding Tools",catClass:"cat-coding",
+   desc:"Browser-based IDE to code, run, and deploy apps in dozens of languages for free.",
+   ideas:["Build and Host a Free Python App Using Replit (No Setup)","Replit for Beginners: Write Your First Website Without Installing Anything","Use Replit AI to Explain and Fix Your Code Automatically","Build a Free Link-in-Bio Tool Using HTML + CSS in Replit"]},
+  {id:"t34",num:"34",name:"Glitch",url:"https://glitch.com",cat:"Coding Tools",catClass:"cat-coding",
+   desc:"Beginner-friendly platform for building and hosting small web apps and APIs for free.",
+   ideas:["Build and Host a Free Website Using Glitch in 30 Minutes","Glitch vs. Replit: Which Free Coding Platform Is Better?","Remix an Existing Glitch App and Make It Your Own","Build a Free RSVP Web App on Glitch Without Knowing JavaScript"]},
+  {id:"t35",num:"35",name:"GitHub",url:"https://github.com",cat:"Coding Tools",catClass:"cat-coding",
+   desc:"Code hosting platform for version control, collaboration, and free static site hosting via Pages.",
+   ideas:["Host a Free Website Using GitHub Pages in 15 Minutes","GitHub for Non-Developers: Store and Share Files for Free","Create a Portfolio Site and Host It Free on GitHub Pages","GitHub Desktop for Beginners: Save Code Without Using Terminal"]},
+  {id:"t36",num:"36",name:"Val.town",url:"https://val.town",cat:"Coding Tools",catClass:"cat-coding",
+   desc:"A social platform for writing and running JavaScript functions in the browser — totally free.",
+   ideas:["Build a Free API Endpoint in 5 Minutes Using Val.town","Val.town for Beginners: What It Is and Why Creators Should Use It","Build a Free Automated Email Sender Using Val.town and JavaScript","Val.town vs. Replit: Which Free Serverless Platform Is Better?"]},
+  {id:"t37",num:"37",name:"StackBlitz",url:"https://stackblitz.com",cat:"Coding Tools",catClass:"cat-coding",
+   desc:"Instant browser-based development environment for web apps — runs Node.js projects instantly.",
+   ideas:["StackBlitz Tutorial: Run a Full Web App in Your Browser for Free","Build a Free React App Without Installing Node.js Using StackBlitz","StackBlitz vs. Replit: Which Browser IDE Is Better for Beginners?","How to Fork and Edit Any Open-Source App Template in StackBlitz"]},
+
+  // ── MARKETING TOOLS ──
+  {id:"t38",num:"38",name:"Mailchimp",url:"https://mailchimp.com",cat:"Marketing Tools",catClass:"cat-marketing",
+   desc:"Email marketing platform with a free plan for up to 500 contacts and basic automations.",
+   ideas:["Set Up Your First Email List and Send a Campaign Using Mailchimp Free","Mailchimp Free Plan 2024: What the Limits Actually Mean for You","Create an Automated Welcome Email Sequence in Mailchimp for Free","Build a Lead Magnet Delivery System Using Mailchimp + a Landing Page"]},
+  {id:"t39",num:"39",name:"Beehiiv",url:"https://beehiiv.com",cat:"Marketing Tools",catClass:"cat-marketing",
+   desc:"Newsletter and blog platform built for creators — free for up to 2,500 subscribers.",
+   ideas:["Start a Free Newsletter Using Beehiiv (Full Setup Tutorial)","Beehiiv vs. Mailchimp Free: Which Is Better for Newsletter Creators?","Grow Your Email List to 1,000 Subscribers Using Beehiiv for Free","Beehiiv Free Plan Features: What You Can Build Without Paying"]},
+  {id:"t40",num:"40",name:"Later",url:"https://later.com",cat:"Marketing Tools",catClass:"cat-marketing",
+   desc:"Social media scheduling tool with a free plan for Instagram, TikTok, Pinterest, and more.",
+   ideas:["Schedule a Month of Instagram Posts for Free Using Later","Later Free vs. Buffer Free: Which Social Scheduler Is Better?","Use Later's Link in Bio Feature to Drive Traffic for Free","Build a 30-Day Social Calendar and Schedule It All in Later"]},
+  {id:"t41",num:"41",name:"Loom",url:"https://loom.com",cat:"Marketing Tools",catClass:"cat-marketing",
+   desc:"Screen and camera recording tool for async video messaging — free plan for 25 videos.",
+   ideas:["Use Loom Free to Record and Send Client Tutorial Videos","Loom vs. Zoom Recordings: Which Is Better for Client Comms?","Create an Onboarding Video for Freelance Clients Using Loom","Loom Free Limit Explained: How to Work Around the 25-Video Cap"]},
+  {id:"t42",num:"42",name:"Linktree",url:"https://linktr.ee",cat:"Marketing Tools",catClass:"cat-marketing",
+   desc:"Free link-in-bio page builder to send followers to all your content from one link.",
+   ideas:["Set Up a Professional Linktree for Your YouTube Channel in 10 Min","Linktree Free vs. Paid: Is the Upgrade Actually Worth It?","Linktree vs. Carrd: Which Link-in-Bio Page Looks More Professional?","Add Your Digital Products, Newsletter, and Socials to One Linktree Page"]},
+  {id:"t43",num:"43",name:"Buffer",url:"https://buffer.com",cat:"Marketing Tools",catClass:"cat-marketing",
+   desc:"Social media scheduler with a free plan for 3 channels and 10 scheduled posts.",
+   ideas:["Schedule Your First Month of Content Using Buffer Free Plan","Buffer Free Plan Review 2024: Is It Enough for a New Creator?","Buffer vs. Later vs. Hootsuite: Best Free Social Scheduler Comparison","Set Up Buffer Analytics to Track What Content Actually Works"]},
+  {id:"t44",num:"44",name:"Kit (ConvertKit)",url:"https://kit.com",cat:"Marketing Tools",catClass:"cat-marketing",
+   desc:"Email platform built for creators — free for up to 10,000 subscribers with basic automations.",
+   ideas:["Kit (ConvertKit) Free Plan: Grow an Email List to 10K for Free","Set Up a Free Creator Email List and Welcome Sequence in Kit","Kit vs. Beehiiv vs. Mailchimp: Best Free Email Tool for Creators?","Build a Free Lead Magnet Funnel From Scratch Using Kit"]},
+
+  // ── BONUS TOOLS ──
+  {id:"t45",num:"45",name:"Tally.so",url:"https://tally.so",cat:"Marketing Tools",catClass:"cat-marketing",
+   desc:"Free form builder that looks great, supports payments, and embeds anywhere.",
+   ideas:["Build a Free Client Intake Form in Tally in Under 10 Minutes","Tally vs. Google Forms vs. Typeform: Which Free Form Builder Wins?","Create a Lead Gen Form That Converts Using Tally for Free","Use Tally to Build a Free Waiting List Page for Any Project"]},
+  {id:"t46",num:"46",name:"Pika.art",url:"https://pika.art",cat:"AI Tools",catClass:"cat-ai",
+   desc:"AI video generation tool that turns images and text into short animated clips for free.",
+   ideas:["Generate Free AI Video Clips for Your Faceless Channel Using Pika","Pika Art vs. Runway ML: Which Free AI Video Tool Is Better?","Turn a Static Image Into an Animated Clip Using Pika for Free","Use Pika AI to Make Your Tutorial B-Roll Look Professional"]},
+  {id:"t47",num:"47",name:"Remove.bg",url:"https://remove.bg",cat:"Design Tools",catClass:"cat-design",
+   desc:"One-click AI background remover that works on photos instantly in the browser.",
+   ideas:["Remove.bg vs. Photopea: Which Free Background Remover Is Faster?","Use Remove.bg to Create Product Mockup Images for Free","Batch Remove Backgrounds From Multiple Images Using Remove.bg","Make Professional Thumbnail Cut-Outs in Seconds With Remove.bg"]},
+  {id:"t48",num:"48",name:"Whimsical",url:"https://whimsical.com",cat:"Productivity Tools",catClass:"cat-productivity",
+   desc:"Free tool for flowcharts, wireframes, mind maps, and sticky note boards.",
+   ideas:["Map Out Any Business Process as a Flowchart in Whimsical Free","Wireframe a Website or App in Whimsical Without Design Skills","Whimsical vs. Miro Free: Which Free Visual Workspace Is Better?","Build a Content Strategy Mind Map for Your Channel in Whimsical"]},
+  {id:"t49",num:"49",name:"Hemingway Editor",url:"https://hemingwayapp.com",cat:"Productivity Tools",catClass:"cat-productivity",
+   desc:"Free writing tool that highlights complex sentences, passive voice, and readability issues.",
+   ideas:["Write Clearer Video Scripts Using the Free Hemingway Editor","Hemingway App Tutorial: Make Any Writing More Readable Instantly","Use Hemingway + ChatGPT to Write and Polish Video Scripts for Free","Hemingway vs. Grammarly Free: Which Writing Tool Should Creators Use?"]},
+  {id:"t50",num:"50",name:"Hugging Face",url:"https://huggingface.co",cat:"AI Tools",catClass:"cat-ai",
+   desc:"Free platform to run open-source AI models — image gen, text, code, audio — in the browser.",
+   ideas:["Run Free AI Models in Your Browser Using Hugging Face Spaces","Hugging Face for Beginners: What It Is and Why Creators Should Know It","Generate AI Images for Free Using Open-Source Models on Hugging Face","Use Hugging Face to Add AI Features to Any Web Project for Free"]},
+];
+
+const COMBOS = [
+  {id:"c01",num:"01",tools:["ChatGPT","Canva","Beehiiv"],
+   purpose:"Write newsletter content with ChatGPT, design a branded template in Canva, then publish and grow using Beehiiv's free platform.",
+   ideas:["Build a Free Newsletter Business From Scratch Using ChatGPT + Canva + Beehiiv","Write, Design, and Send Your First Newsletter in One Afternoon at Zero Cost","ChatGPT Writes It, Canva Designs It, Beehiiv Sends It: Full Workflow","Create a Weekly Newsletter Content System Using AI + Free Tools"]},
+  {id:"c02",num:"02",tools:["Perplexity AI","Notion","Later"],
+   purpose:"Research trending topics with Perplexity, build a structured content calendar in Notion, then schedule posts using Later — all free.",
+   ideas:["Plan a Month of Social Media Content in One Day Using Free Tools","The Free Content System: Research → Plan → Schedule (Full Workflow)","Find Viral Ideas Using Perplexity AI and Schedule Them in Later","Build a Content Research + Scheduling System in Notion + Later"]},
+  {id:"c03",num:"03",tools:["Figma","Webflow","Unsplash"],
+   purpose:"Design a website mockup in Figma using free Unsplash images, then build and host the live version in Webflow's free plan.",
+   ideas:["Design to Live Website: Full Workflow Using Figma + Webflow + Unsplash","Build a Free Client Website From Scratch (Design + Dev Walkthrough)","Figma Mockup to Webflow Build: The Freelancer's No-Code Workflow","Create a 5-Page Website Without Hiring a Developer (Free Stack)"]},
+  {id:"c04",num:"04",tools:["ChatGPT","Gamma.app"],
+   purpose:"Use ChatGPT to generate a detailed outline, then paste it into Gamma to auto-generate a polished presentation in seconds.",
+   ideas:["Create a Client Pitch Deck in 10 Minutes Using ChatGPT + Gamma AI","Turn Any Blog Post into a Presentation Using ChatGPT + Gamma","AI Presentation Workflow: From Blank Page to Finished Deck","Build a Free Online Course Module Using ChatGPT + Gamma Slides"]},
+  {id:"c05",num:"05",tools:["ElevenLabs","CapCut Web","Ideogram AI"],
+   purpose:"Generate a script and AI voiceover with ElevenLabs, create visuals using Ideogram, then edit everything in CapCut for a complete faceless video.",
+   ideas:["Make a Faceless YouTube Video With AI Voice + AI Images (Free Only)","Full Faceless Video Workflow: Script → Voice → Visuals → Edit","ElevenLabs + CapCut: Fastest Way to Make AI Voiceover Videos","Build a Faceless Channel Using 3 Free AI Tools (No Camera Needed)"]},
+  {id:"c06",num:"06",tools:["Google Sheets","Mailchimp","Canva"],
+   purpose:"Manage subscribers in Google Sheets, design campaign graphics in Canva, and deliver campaigns through Mailchimp's free plan.",
+   ideas:["Run a Free Email Marketing Campaign for a Small Business (Full Guide)","Google Sheets + Mailchimp: Organize and Send Emails Without Paying","Design and Send a Professional Newsletter Using Only Free Tools","The Free Email Marketing Stack Every Small Business Should Use"]},
+  {id:"c07",num:"07",tools:["Notion","ChatGPT","Loom"],
+   purpose:"Build a client project hub in Notion, write SOPs with ChatGPT, then record video walkthroughs using Loom.",
+   ideas:["Build a Professional Client Onboarding System Using Free Tools","Notion + Loom: The Freelancer's Complete Project Delivery System","Document Any Workflow Using ChatGPT + Notion + Loom for Free","Build a Digital Agency Delivery System Without Spending a Dollar"]},
+  {id:"c08",num:"08",tools:["Penpot","GitHub Pages","Google Fonts"],
+   purpose:"Design a site in Penpot using free Google Fonts, then hand-code and host it for free on GitHub Pages.",
+   ideas:["Design and Host a Free Website Without Paying for Any Tools","Penpot to GitHub Pages: The Fully Free Design + Hosting Workflow","Use Google Fonts to Make Any Free Website Look Professional","Build a Portfolio Site for Free Using Only Open-Source Tools"]},
+  {id:"c09",num:"09",tools:["ChatGPT","Photopea","Canva"],
+   purpose:"Write product descriptions and ad copy with ChatGPT, edit product images in Photopea, and design listings in Canva.",
+   ideas:["Create Etsy Product Listings + Graphics Using Free AI Tools","Write, Design, and Edit Your Entire Online Store Content for Free","ChatGPT + Canva + Photopea: The Free E-Commerce Content Stack","Create Mockup Images for Digital Products Without Buying Software"]},
+  {id:"c10",num:"10",tools:["Replit","ChatGPT","GitHub"],
+   purpose:"Use ChatGPT to write code snippets, build and test them in Replit, then push the final project to GitHub for free hosting.",
+   ideas:["Build a Free Web App Using ChatGPT + Replit (No Coding Background)","ChatGPT + Replit: Code, Test, and Deploy a Free Tool in One Hour","Use GitHub to Save and Share Your Replit Projects for Free","Build a Free URL Shortener Using ChatGPT + Replit + GitHub Pages"]},
+  {id:"c11",num:"11",tools:["Adobe Express","Later","ChatGPT"],
+   purpose:"Generate social captions with ChatGPT, design matching graphics in Adobe Express, and schedule everything in Later.",
+   ideas:["The Free Social Media Workflow: AI Captions + Design + Scheduling","Batch-Create 30 Social Posts Using Adobe Express + ChatGPT","Adobe Express + Later: Schedule a Month of Content in One Sitting","Build a Consistent Instagram Presence Using Only Free Tools"]},
+  {id:"c12",num:"12",tools:["Google Docs","ChatGPT","Beehiiv"],
+   purpose:"Draft long-form content in Google Docs with ChatGPT's help, then publish as a newsletter or blog on Beehiiv.",
+   ideas:["Write and Publish a Paid Newsletter Using Only Free Tools","Google Docs + Beehiiv: The Simple Free Newsletter Writer Workflow","How ChatGPT Can Cut Your Newsletter Writing Time in Half (Free)","Build a Content Business Publishing System From Scratch for Free"]},
+  {id:"c13",num:"13",tools:["Airtable","Canva","Mailchimp"],
+   purpose:"Track leads in Airtable, design email graphics in Canva, and send automated sequences in Mailchimp.",
+   ideas:["Build a Free CRM + Email Marketing System for Your Small Business","Track Leads and Send Follow-Ups Using Airtable + Mailchimp","The Free Sales Funnel Stack: Airtable → Canva → Mailchimp","Automate Client Follow-Ups Using Free Business Tools"]},
+  {id:"c14",num:"14",tools:["Carrd","Mailchimp","ChatGPT"],
+   purpose:"Build a free landing page in Carrd, write compelling copy with ChatGPT, and connect it to Mailchimp to capture email leads.",
+   ideas:["Build a Lead Generation Landing Page for Free (No Code, No Fee)","Collect Email Leads Using Carrd + Mailchimp Without Paying Anything","ChatGPT Writes the Copy, Carrd Hosts the Page: Full Lead Magnet Flow","Deliver a Free Resource to New Subscribers Using Mailchimp + Carrd"]},
+  {id:"c15",num:"15",tools:["Clipchamp","ElevenLabs","Canva"],
+   purpose:"Generate a voiceover with ElevenLabs, design slide visuals in Canva, then assemble the full video in Clipchamp.",
+   ideas:["Make a Fully AI-Narrated Explainer Video for Free (No Mic)","Create a Professional Tutorial Video Using Only Browser-Based Tools","ElevenLabs + Canva + Clipchamp: Build an AI Presentation Video","Turn Your Canva Slides Into a Full Video Course Module for Free"]},
+  {id:"c16",num:"16",tools:["Notion","Airtable","Google Forms"],
+   purpose:"Collect client info via Google Forms, track status in Airtable, and house all documentation in Notion.",
+   ideas:["Build a Free Freelance Client Management System Using 3 Tools","Automate Client Intake Using Google Forms + Airtable + Notion","The Free Freelance Operations Stack: Forms → Database → Hub","Run a Freelance Business Like a Pro Using Only Free Tools"]},
+  {id:"c17",num:"17",tools:["ChatGPT","Google Slides","Loom"],
+   purpose:"Use ChatGPT to generate course content, build slides in Google Slides, then record lessons with Loom.",
+   ideas:["Build a Free Online Mini-Course Using ChatGPT + Google Slides + Loom","Create and Deliver a Digital Course Without Paying for Any Platform","AI Course Workflow: Script → Slides → Record (Full Tutorial)","How to Sell a 5-Lesson Video Course Using Only Free Tools"]},
+  {id:"c18",num:"18",tools:["Ideogram AI","Photopea","Canva"],
+   purpose:"Generate unique AI images in Ideogram, refine them in Photopea, then use them in Canva designs for social media or products.",
+   ideas:["Create Custom AI Art and Turn It Into Social Media Content for Free","Ideogram + Photopea + Canva: The Free AI Design Workflow","Edit AI-Generated Images in Canva Without Photoshop","Turn AI Graphics Into a Full Digital Product Using Free Tools"]},
+  {id:"c19",num:"19",tools:["Webflow","Kit (ConvertKit)","ChatGPT"],
+   purpose:"Build a business website in Webflow's free plan, write SEO copy with ChatGPT, and capture emails with Kit.",
+   ideas:["Build a Full Small Business Website + Email List for Free","Add a Kit Email Signup Form to a Webflow Website for Free","ChatGPT for Web Copy: Write SEO Pages for Your Webflow Site","The Free Business Launch Stack: Webflow + Kit + AI Copy"]},
+  {id:"c20",num:"20",tools:["DaVinci Resolve","ElevenLabs","Canva"],
+   purpose:"Design video graphics and thumbnails in Canva, generate voiceovers with ElevenLabs, and edit in DaVinci Resolve.",
+   ideas:["Professional YouTube Video Workflow Using 100% Free Tools","Add AI Voiceovers to a DaVinci Resolve Project for Free","Canva Thumbnails + ElevenLabs Voice + DaVinci: Full YouTube Flow","Make Free YouTube Videos That Look Like They Cost Money"]},
+  {id:"c21",num:"21",tools:["Trello","ChatGPT","Google Docs"],
+   purpose:"Plan content in Trello, draft with ChatGPT, and store final deliverables in Google Docs for client delivery.",
+   ideas:["Manage a Content Agency Workflow Using Free Tools Only","Trello + ChatGPT + Google Docs: The Free Freelance Writing System","Deliver AI-Assisted Content to Clients Professionally for Free","Build a Content Production Workflow That Scales With Free Tools"]},
+  {id:"c22",num:"22",tools:["GitHub Pages","CodePen","Google Fonts"],
+   purpose:"Build and test web components in CodePen, style with Google Fonts, then deploy live to GitHub Pages for free.",
+   ideas:["Code, Style, and Host Your First Free Website Using GitHub + CodePen","Turn a CodePen Experiment Into a Live Website for Free","Google Fonts + CodePen: Style Beautiful Type on Any Free Website","Build a Developer Portfolio Using CodePen Pens + GitHub Pages"]},
+  {id:"c23",num:"23",tools:["Perplexity AI","Claude AI","Notion"],
+   purpose:"Research a niche using Perplexity, refine it into a structured guide with Claude, and publish as a Notion template.",
+   ideas:["Create and Sell a Research-Based Notion Template Using Free AI","Build a Niche Knowledge Base in Notion Using AI for Free","Turn AI Research Into a Sellable Digital Product in Under 2 Hours","Perplexity + Claude + Notion: The Free Knowledge Product Workflow"]},
+  {id:"c24",num:"24",tools:["Canva","Beehiiv","Later"],
+   purpose:"Design newsletter graphics and social posts in Canva, send the newsletter in Beehiiv, and schedule social clips in Later.",
+   ideas:["Run a Free Newsletter + Social Media Business Using 3 Tools","Repurpose Your Newsletter Into Social Media Content for Free","Canva + Beehiiv + Later: The Free Creator Content Distribution Flow","Build a Content Brand That Posts Everywhere for Free"]},
+  {id:"c25",num:"25",tools:["Google Forms","Airtable","Mailchimp"],
+   purpose:"Collect leads via Google Forms, store and segment them in Airtable, then run targeted email campaigns through Mailchimp.",
+   ideas:["Build a Free Lead Gen + Email Marketing Funnel for Any Business","Collect, Organize, and Email Leads for Free Using 3 Tools","Google Forms + Airtable: The Free CRM and Lead Capture System","Segment Your Email List and Run Targeted Campaigns for Free"]},
+  {id:"c26",num:"26",tools:["Glitch","ChatGPT","Carrd"],
+   purpose:"Build a small API or web tool in Glitch, generate code with ChatGPT, and promote via a free Carrd landing page.",
+   ideas:["Build and Promote a Free Web Tool Using Glitch + Carrd + AI","ChatGPT + Glitch: Build a Web App Without Being a Developer","Launch a Free SaaS-Style Tool Using Glitch and a Carrd Landing Page","Build a Free AI-Powered Tool and Share It Online in One Afternoon"]},
+  {id:"c27",num:"27",tools:["Tally.so","Notion","Kit (ConvertKit)"],
+   purpose:"Collect leads and client info with Tally forms, organize responses in Notion, and nurture them with Kit email sequences.",
+   ideas:["Build a Complete Free Lead Capture System With Tally + Notion + Kit","Create a Free Client Onboarding Flow From Form to Email Sequence","Tally + Notion + Kit: The Creator's Free Subscriber Growth Stack","How to Deliver a Free Lead Magnet Automatically Using These 3 Tools"]},
+  {id:"c28",num:"28",tools:["Loom","Notion","Carrd"],
+   purpose:"Record video walkthroughs in Loom, organize them in a Notion knowledge base, and sell access via a Carrd landing page.",
+   ideas:["Build a Free Mini Video Course and Sell It Without a Paid Platform","Loom + Notion: Create a Video Library You Can Charge Access To","Sell a Tool Walkthrough Course Using Carrd as Your Sales Page","Build a Digital Product Using Screen Recordings + 2 Free Tools"]},
+  {id:"c29",num:"29",tools:["CapCut Web","Ideogram AI","Later"],
+   purpose:"Create visuals using Ideogram AI, edit short-form video with CapCut, and schedule to TikTok and Instagram with Later.",
+   ideas:["Full Short-Form Video Workflow Using Free AI + Editing + Scheduling","Make and Schedule 30 Short Videos in a Weekend Using Free Tools","Ideogram + CapCut + Later: The Viral Content System for Free","Build a TikTok and Instagram Presence Without Spending a Dollar"]},
+  {id:"c30",num:"30",tools:["Figma","ChatGPT","Notion"],
+   purpose:"Design client deliverables in Figma, document everything in Notion, and write strategy docs with ChatGPT.",
+   ideas:["Run a Full Brand Design Project as a Freelancer Using Free Tools","Figma + Notion: Build a Professional Design Delivery Package","Use ChatGPT to Write a Brand Strategy Guide for Your Clients","The Free Freelance Designer Stack: Project Start to Client Handoff"]},
+  {id:"c31",num:"31",tools:["Remove.bg","Canva","Adobe Express"],
+   purpose:"Remove image backgrounds instantly with Remove.bg, compose designs in Canva, and export polished creatives in Adobe Express.",
+   ideas:["Create Professional Product Mockups Using Remove.bg + Canva for Free","The Fast Thumbnail Design Workflow: Remove.bg → Canva → Export","Build a Full Content Graphic System Using 3 Free Design Tools","How to Make Professional-Looking Ads Without Photoshop (Free Stack)"]},
+  {id:"c32",num:"32",tools:["Hemingway Editor","Claude AI","Beehiiv"],
+   purpose:"Draft content with Claude, refine it for clarity in Hemingway Editor, and publish to your newsletter audience on Beehiiv.",
+   ideas:["Write and Polish a Newsletter Article Using 3 Free AI + Writing Tools","How to Use Claude + Hemingway to Make Any Writing 10x Clearer","The Free Long-Form Content Workflow: AI Draft → Edit → Publish","Build a High-Quality Newsletter Without Paying for a Single Tool"]},
+  {id:"c33",num:"33",tools:["Whimsical","Notion","Google Docs"],
+   purpose:"Map out content and business ideas visually in Whimsical, organize them in Notion databases, and write them up in Google Docs.",
+   ideas:["Plan Your Entire YouTube Channel Strategy Using 3 Free Tools","Whimsical + Notion: The Free Visual Planning System for Creators","How to Go From Content Idea to Published Article Using Free Tools","Map, Organize, and Write Any Project for Free With This Workflow"]},
+  {id:"c34",num:"34",tools:["Val.town","Tally.so","Mailchimp"],
+   purpose:"Build a backend automation with Val.town that triggers when a Tally form is submitted and sends a Mailchimp welcome email.",
+   ideas:["Build a Free Email Automation Without Zapier Using Val.town","How to Send Automatic Emails When Someone Fills Your Form (Free)","Val.town + Tally + Mailchimp: Code a Free Email Funnel From Scratch","Build Your First No-Cost Automation Workflow Using These 3 Tools"]},
+  {id:"c35",num:"35",tools:["Runway ML","CapCut Web","ElevenLabs"],
+   purpose:"Generate AI video clips with Runway, combine them in CapCut, and add a natural AI voiceover via ElevenLabs.",
+   ideas:["Make a Fully AI-Generated Faceless Video With No Camera + No Script","Runway + CapCut + ElevenLabs: The Free AI Video Production Stack","How to Make a Viral Faceless Video Using 3 Free AI Tools","Build a Faceless YouTube Channel Entirely With AI-Generated Content"]},
+  {id:"c36",num:"36",tools:["Hugging Face","Replit","GitHub"],
+   purpose:"Discover open-source AI models on Hugging Face, integrate them into a web app in Replit, and deploy to GitHub Pages.",
+   ideas:["Build a Free AI-Powered Web App Using Hugging Face + Replit","Run Your Own AI Chatbot for Free Using Open-Source Models","Hugging Face + Replit: Build and Host a Free AI Tool in One Day","Deploy a Free Custom AI Feature to Any Website Using GitHub Pages"]},
+  {id:"c37",num:"37",tools:["ChatGPT","Hemingway Editor","Loom"],
+   purpose:"Use ChatGPT to write video scripts, refine them in Hemingway for natural delivery, then record the final walkthrough in Loom.",
+   ideas:["Write and Record a Tutorial Script Using 3 Free Tools in 1 Hour","How to Make Your Tutorial Videos Sound Natural Using This Free Flow","ChatGPT Script → Hemingway Edit → Loom Record: Full Tutorial","Stop Reading Off AI Scripts — Use This Free System Instead"]},
+  {id:"c38",num:"38",tools:["Typedream","Kit (ConvertKit)","Pika.art"],
+   purpose:"Build a creator landing page in Typedream, capture emails with Kit, and use Pika to generate animated hero visuals.",
+   ideas:["Launch a Creator Landing Page With AI Visuals Using Free Tools","Build a Lead Magnet Page That Looks Like It Cost $500 (Free Stack)","Typedream + Kit: The Simplest Free List-Building Page Setup","Add AI Animation to Your Landing Page Using Pika for Free"]},
+  {id:"c39",num:"39",tools:["Airtable","Tally.so","Canva"],
+   purpose:"Collect portfolio inquiries with Tally, organize them in Airtable, and design a PDF portfolio to send back using Canva.",
+   ideas:["Build a Free Freelance Portfolio + Inquiry System Using 3 Tools","How to Automate Portfolio Requests and Responses for Free","Tally + Airtable + Canva: The Free Freelancer Intake Workflow","Create a Polished PDF Portfolio in Canva and Deliver It Automatically"]},
+  {id:"c40",num:"40",tools:["Obsidian","Perplexity AI","Gamma.app"],
+   purpose:"Deep-research a topic with Perplexity, build a knowledge map in Obsidian, then auto-generate a presentation with Gamma.",
+   ideas:["Research → Organize → Present: Full Content Workflow Using Free AI","How to Turn a Research Rabbit Hole Into a YouTube Video for Free","Build an Expert-Level Presentation Using Obsidian + Perplexity + Gamma","The Creator's Free Research and Content Production System (Full Tour)"]},
+  {id:"c41",num:"41",tools:["Google Slides","Remove.bg","Looka"],
+   purpose:"Build branded slide presentations in Google Slides using Looka brand assets and Remove.bg-edited images.",
+   ideas:["Make a Polished Client Presentation Using 3 Free Tools","Build a Branded Google Slides Template From a Free AI Logo Kit","How to Elevate Any Presentation Using Free Branding Tools","Create a Business Pitch Deck That Looks Expensive Using Free Tools"]},
+  {id:"c42",num:"42",tools:["Framer","Beehiiv","Ideogram AI"],
+   purpose:"Build a free website in Framer featuring AI-generated visuals from Ideogram, linked to a Beehiiv newsletter signup.",
+   ideas:["Build a Creator Website With AI Art + Newsletter Signup for Free","Framer + Beehiiv: The Cleanest Free Creator Website + List Stack","Use Ideogram AI to Design Unique Visuals for Your Framer Site","The Complete Free Creator Web Presence: Site + Art + Newsletter"]},
+  {id:"c43",num:"43",tools:["StackBlitz","ChatGPT","Linktree"],
+   purpose:"Use ChatGPT to build a custom link-in-bio web app in StackBlitz, then promote it through Linktree.",
+   ideas:["Build a Custom Link-in-Bio Page From Scratch Using ChatGPT + StackBlitz","Why Build a Linktree Clone Instead? (Free Custom Alternative)","ChatGPT + StackBlitz: Build a Web App Without Installing Anything","Turn a ChatGPT-Generated App Into a Live Website in One Hour"]},
+  {id:"c44",num:"44",tools:["Descript","ElevenLabs","Buffer"],
+   purpose:"Record and edit videos by transcript in Descript, add AI voiceover with ElevenLabs, then schedule social clips with Buffer.",
+   ideas:["Edit, Voice, and Distribute Faceless Videos Using 3 Free Tools","Descript + ElevenLabs: The Easiest AI Video Editing Workflow","How to Turn One Tutorial Into 5 Social Clips and Schedule Them Free","The Complete Faceless Creator Production + Distribution System"]},
+  {id:"c45",num:"45",tools:["ChatGPT","Tally.so","Notion"],
+   purpose:"Use ChatGPT to design a service offering, collect client leads through Tally forms, and manage the pipeline in Notion.",
+   ideas:["Launch a Freelance Service in 24 Hours Using Only Free Tools","ChatGPT + Tally + Notion: The Freelance Business Starter Pack","How to Create, Sell, and Deliver a Service Without Any Paid Tools","Build Your First Freelance Offer and Start Getting Clients for Free"]},
+  {id:"c46",num:"46",tools:["Canva","Linktree","Beehiiv"],
+   purpose:"Design a cohesive brand in Canva, set up a Linktree landing page linking to content, and grow an audience via Beehiiv.",
+   ideas:["Build a Full Free Creator Brand: Design + Link Page + Newsletter","How to Look Like a Professional Creator Using 3 Free Tools","Canva Brand Kit → Linktree → Beehiiv: The Free Creator Stack","Grow from 0 to 1,000 Subscribers Using This Free Creator System"]},
+  {id:"c47",num:"47",tools:["Penpot","CodePen","GitHub Pages"],
+   purpose:"Design a UI in Penpot, translate it into working code in CodePen, then deploy the finished site on GitHub Pages.",
+   ideas:["Full Free Design-to-Code Workflow: Penpot → CodePen → GitHub","Go From a Wireframe to a Live Website Using 100% Free Tools","The Open-Source Web Dev Stack That Costs Absolutely Nothing","Build a Client Website Using Only Free Tools (Designer + Dev Flow)"]},
+  {id:"c48",num:"48",tools:["Looka","Canva","Adobe Express"],
+   purpose:"Generate a brand identity in Looka, extend it across social graphics in Canva, and resize assets in Adobe Express.",
+   ideas:["Build a Complete Brand Identity From Scratch Using 3 Free Tools","Looka + Canva: Design a Cohesive Brand Without Hiring a Designer","How to Create Brand-Consistent Social Media Graphics for Free","The Free Branding Workflow for Small Businesses (Full Walkthrough)"]},
+  {id:"c49",num:"49",tools:["Obsidian","ChatGPT","Kit (ConvertKit)"],
+   purpose:"Build a content knowledge base in Obsidian, use ChatGPT to turn notes into email sequences, and send them via Kit.",
+   ideas:["Turn Your Obsidian Notes Into an Email Course Using ChatGPT + Kit","Build and Sell an Email Course Using Only Free Tools","Obsidian → ChatGPT → Kit: The Free Email Product Creation Workflow","How to Package Your Expertise Into an Email Course at Zero Cost"]},
+  {id:"c50",num:"50",tools:["Runway ML","Ideogram AI","Kdenlive"],
+   purpose:"Create AI image sequences in Ideogram, animate them with Runway ML, and edit the final video in Kdenlive.",
+   ideas:["Make a Cinematic Faceless Video Using Only Free AI + Editing Tools","Ideogram + Runway + Kdenlive: The Free AI Film Production Workflow","How to Make AI-Animated Content That Looks Like It Cost Thousands","Build a Faceless Short Film Using Only Open-Source + Free AI Tools"]},
+];
+
+const ROADMAP = [
+  {step:"01",icon:"🎯",title:"Phase 1: Pick Your Niche",body:"Choose ONE content category to start. Don't try to cover everything.",
+   tips:["Pick from: web design, AI tools, small biz marketing, or digital products","Look at what questions beginners ask on Reddit and YouTube comments","Test your niche with 3 videos before fully committing","Your niche can narrow over time — start broad, then specialize"]},
+  {step:"02",icon:"🛠️",title:"Phase 2: Set Up Your Stack",body:"Install your free recording and editing tools before you film anything.",
+   tips:["OBS Studio (free) for screen recording — no watermarks","CapCut Web or DaVinci Resolve for editing","Canva for thumbnails and channel art","ElevenLabs (free tier) if you want AI voiceover instead of your voice"]},
+  {step:"03",icon:"📹",title:"Phase 3: Record Your First 5",body:"Record 5 complete tutorials before you obsess over quality or views.",
+   tips:["Use this format: Hook (15s) → Problem → Step-by-Step → CTA","Keep videos between 8–14 minutes for best watch time","Don't wait until it's perfect — upload and iterate","Your 5th video will be 10x better than your 1st automatically"]},
+  {step:"04",icon:"📈",title:"Phase 4: Optimize + Grow",body:"After 5 videos, focus on improving titles, thumbnails, and retention.",
+   tips:["Study your average view duration — where do people drop off?","A/B test thumbnail styles (dark vs light, text vs no text)","Post 1–2x per week consistently for 90 days minimum","Reply to every comment in the first 48 hours after posting"]},
+  {step:"05",icon:"💰",title:"Phase 5: Monetize",body:"Once you have traction, add income streams beyond AdSense.",
+   tips:["Sell Notion templates or digital guides based on your tutorials","Offer freelance services (web design, automation setup, etc.)","Join affiliate programs for the tools you already cover","Build an email list from day 1 — use Kit or Beehiiv free plan"]},
+  {step:"06",icon:"🔁",title:"Phase 6: Systematize",body:"Build a repeatable content system so you can publish without burning out.",
+   tips:["Batch-record 4–6 videos in one day using a content calendar","Use Notion or Trello to track every video from idea to upload","Repurpose every video into a short clip, tweet thread, or newsletter","Outsource editing once you hit $500+/month from the channel"]},
+];
+
+const CHECKLIST = [
+  {section:"Channel Foundation",items:[
+    {text:"Create a YouTube channel with a niche-specific name",tag:"day1"},
+    {text:"Write a channel description using ChatGPT (explain who you help + how)",tag:"day1"},
+    {text:"Design a channel banner in Canva (use their free YouTube template)",tag:"day1"},
+    {text:"Create a channel logo or icon (try Looka or Canva for free)",tag:"day1"},
+    {text:"Set up a Carrd or Linktree link-in-bio page",tag:"free"},
+    {text:"Create your first playlist and name it (topic-based, not 'Videos')",tag:"free"},
+  ]},
+  {section:"Recording Setup",items:[
+    {text:"Download and set up OBS Studio for screen recording",tag:"free"},
+    {text:"Set recording resolution to 1920x1080 minimum",tag:"free"},
+    {text:"Create an intro/outro template in Canva (15 seconds max)",tag:"free"},
+    {text:"Set up CapCut Web or DaVinci Resolve for editing",tag:"free"},
+    {text:"Test your audio — use a headset mic or free Krisp.ai noise removal",tag:"free"},
+    {text:"Record your first test video and watch it back critically",tag:"day1"},
+  ]},
+  {section:"First Videos",items:[
+    {text:"Pick 5 tools from this guide and outline a tutorial for each",tag:"week1"},
+    {text:"Script or bullet-point your first video before recording",tag:"week1"},
+    {text:"Create a thumbnail for each video in Canva before uploading",tag:"week1"},
+    {text:"Write 3 title variations and pick the most specific one",tag:"week1"},
+    {text:"Write a description with keywords and a call to action",tag:"week1"},
+    {text:"Upload your first video and publish (don't wait for perfection)",tag:"week1"},
+  ]},
+  {section:"Email & Audience",items:[
+    {text:"Set up a free Beehiiv or Kit newsletter account",tag:"free"},
+    {text:"Create a simple lead magnet (a Notion template or PDF cheat sheet)",tag:"free"},
+    {text:"Add your newsletter link to every video description",tag:"free"},
+    {text:"Mention your newsletter in the first 60 seconds of every video",tag:"free"},
+  ]},
+  {section:"Growth Actions",items:[
+    {text:"Post your first video in 3 relevant Reddit communities (no spam — add value)",tag:"week1"},
+    {text:"Reply to every comment within 48 hours of publishing",tag:"free"},
+    {text:"Study your analytics after 7 days and note where viewers drop off",tag:"week1"},
+    {text:"Create a content calendar for the next 4 weeks in Notion or Trello",tag:"free"},
+    {text:"Schedule your second video within 7 days of the first",tag:"week1"},
+  ]},
+];
+
+const YT_TIPS = [
+  {icon:"🎥",bg:"rgba(239,68,68,.1)",color:"#EF4444",title:"Recording Quality",
+   body:"You don't need expensive gear — but you do need clean audio and a sharp screen.",
+   tips:["Record at 1920×1080 60fps using OBS Studio (free)","Lower your display scaling to 100% before recording for sharper text","Use Krisp.ai or OBS noise suppression to clean up audio","Close all notifications and use Do Not Disturb mode while recording"]},
+  {icon:"🖼️",bg:"rgba(245,158,11,.1)",color:"#F59E0B",title:"Thumbnail Design",
+   body:"Your thumbnail is your first impression. It determines whether someone clicks.",
+   tips:["Use Canva's free YouTube thumbnail template (1280×720px)","Include 3–5 words max — large, readable text on any screen size","Use high-contrast colors — dark backgrounds with bright text work best","Show a clear 'before/after' or 'outcome' in every thumbnail"]},
+  {icon:"✍️",bg:"rgba(99,102,241,.1)",color:"#6366F1",title:"Titles That Get Clicks",
+   body:"Specific titles outperform vague ones every single time.",
+   tips:["Start with 'How to' for tutorial videos — it signals intent clearly","Include the tool name AND the outcome in the title","Use numbers when possible: '5 Free Tools', 'In 15 Minutes', '3 Steps'","Test your title with the question: 'Would I click this if I saw it?'"]},
+  {icon:"📝",bg:"rgba(16,185,129,.1)",color:"#10B981",title:"Video Structure",
+   body:"Every tutorial should follow the same basic structure for retention.",
+   tips:["Hook: Tell them EXACTLY what they'll get in the first 15 seconds","Problem: Explain why this matters (30–60 seconds)","Tutorial: Go step-by-step, no skipping. Show every click.","CTA: Ask for one thing only — subscribe, comment, or check description link"]},
+  {icon:"🔍",bg:"rgba(59,130,246,.1)",color:"#3B82F6",title:"SEO & Discovery",
+   body:"YouTube search is how new viewers find you — optimize every upload.",
+   tips:["Use VidIQ (free plan) or TubeBuddy to find low-competition keywords","Put your main keyword in the title, description, and first tag","Write a 3–5 sentence description with natural keyword usage","Add 5–10 relevant tags — specific ones beat generic ones"]},
+  {icon:"💬",bg:"rgba(139,92,246,.1)",color:"#8B5CF6",title:"Community & Comments",
+   body:"The YouTube algorithm rewards engagement — and so do real viewers.",
+   tips:["Reply to every comment in the first 48 hours after uploading","Pin a question as your top comment to drive engagement","End every video with a question: 'Which tool will you try first?'","Heart comments from viewers — it costs nothing and builds loyalty"]},
+  {icon:"📊",bg:"rgba(236,72,153,.1)",color:"#EC4899",title:"Analytics to Watch",
+   body:"Focus on the metrics that actually matter, not just view count.",
+   tips:["Click-Through Rate (CTR): Aim for 5%+ as a new channel","Average View Duration (AVD): Keep it above 40% of video length","Impressions: High impressions + low CTR = fix the thumbnail/title","Top Traffic Source: Know where your viewers come from (search vs browse)"]},
+  {icon:"🔄",bg:"rgba(20,184,166,.1)",color:"#14B8A6",title:"Repurposing Content",
+   body:"Every long video should become multiple pieces of content.",
+   tips:["Export a 60-second highlight and post to YouTube Shorts + TikTok","Turn your tutorial steps into a Twitter/X thread","Write a newsletter issue based on your video topic","Create a Pinterest graphic linking back to your full video"]},
+];
+
+// ═══════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════
+let bookmarks = JSON.parse(localStorage.getItem('fc_bookmarks')||'[]');
+let checklist = JSON.parse(localStorage.getItem('fc_checklist')||'{}');
+let currentSearch = '';
+let activeFilter = 'All';
+
+// ═══════════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════════
+
+function renderRoadmap() {
+  const g = document.getElementById('roadmap-grid');
+  g.innerHTML = ROADMAP.map(r => `
+    <div class="roadmap-card">
+      <div class="roadmap-step-num">${r.step}</div>
+      <div class="roadmap-icon">${r.icon}</div>
+      <h3>${r.title}</h3>
+      <p>${r.body}</p>
+      <ul>${r.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+    </div>
+  `).join('');
+}
+
+function renderFilterBar() {
+  const cats = ['All',...[...new Set(TOOLS.map(t=>t.cat))]];
+  const bar = document.getElementById('tools-filter');
+  bar.innerHTML = cats.map(c=>`
+    <button class="filter-btn${c===activeFilter?' active':''}" onclick="setFilter('${c}')">${c}</button>
+  `).join('');
+}
+
+function isBookmarked(id){ return bookmarks.some(b=>b.id===id) }
+
+function renderTools() {
+  const grid = document.getElementById('tools-grid');
+  const filtered = TOOLS.filter(t => {
+    const matchFilter = activeFilter==='All' || t.cat===activeFilter;
+    const q = currentSearch.toLowerCase();
+    const matchSearch = !q || [t.name,t.desc,...t.ideas].join(' ').toLowerCase().includes(q);
+    return matchFilter && matchSearch;
+  });
+  if(!filtered.length){
+    grid.innerHTML=`<div class="no-results">No tools found for "<strong>${currentSearch}</strong>"</div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map(t=>`
+    <div class="tool-card ${t.catClass}" id="${t.id}">
+      <div class="tool-card-head">
+        <div class="tool-meta">
+          <div class="tool-num">#${t.num}</div>
+          <div class="tool-name-row">
+            <div class="tool-name"><a href="${t.url}" target="_blank" rel="noopener">${t.name}</a></div>
+            <div class="tool-link-icon">↗</div>
+          </div>
+          <span class="tool-category-badge">${t.cat}</span>
+        </div>
+      </div>
+      <p class="tool-desc">${t.desc}</p>
+      <div class="tool-ideas-label">Video Ideas</div>
+      <ul class="tool-ideas">
+        ${t.ideas.map((idea,i)=>`<li><span class="idea-num">${i+1}.</span>${idea}</li>`).join('')}
+      </ul>
+      <button class="bookmark-btn${isBookmarked(t.id)?' saved':''}"
+        onclick="toggleBookmark('${t.id}','${t.name}','tool')" title="Save">🔖</button>
+    </div>
+  `).join('');
+}
+
+function renderCombos() {
+  const grid = document.getElementById('combos-grid');
+  const q = currentSearch.toLowerCase();
+  const filtered = COMBOS.filter(c => {
+    return !q || [c.tools.join(' '),c.purpose,...c.ideas].join(' ').toLowerCase().includes(q);
+  });
+  if(!filtered.length){
+    grid.innerHTML=`<div class="no-results">No combos found for "<strong>${currentSearch}</strong>"</div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map(c=>`
+    <div class="combo-card" id="${c.id}">
+      <div class="combo-num">#${c.num}</div>
+      <div class="combo-pills">${c.tools.map(t=>`<span class="combo-pill">${t}</span>`).join('')}</div>
+      <p class="combo-purpose">${c.purpose}</p>
+      <div class="tool-ideas-label">Video Ideas</div>
+      <ul class="tool-ideas">
+        ${c.ideas.map((idea,i)=>`<li><span class="idea-num">${i+1}.</span>${idea}</li>`).join('')}
+      </ul>
+      <button class="bookmark-btn${isBookmarked(c.id)?' saved':''}"
+        onclick="toggleBookmark('${c.id}','${c.tools.join(' + ')}','combo')" title="Save">🔖</button>
+    </div>
+  `).join('');
+}
+
+function renderChecklist() {
+  const body = document.getElementById('checklist-body');
+  let totalItems = 0, doneItems = 0;
+  body.innerHTML = CHECKLIST.map(section=>`
+    <div class="checklist-section-title">${section.section}</div>
+    <div class="checklist-items">
+      ${section.items.map((item,i)=>{
+        const key = section.section+i;
+        const done = !!checklist[key];
+        totalItems++; if(done) doneItems++;
+        const tagLabel = item.tag==='free'?'Free':item.tag==='day1'?'Day 1':'Week 1';
+        const tagClass = item.tag==='free'?'tag-free':item.tag==='day1'?'tag-day1':'tag-week1';
+        return `
+        <div class="checklist-item${done?' checked':''}" onclick="toggleCheck('${section.section}',${i})">
+          <div class="ci-checkbox">${done?'✓':''}</div>
+          <div class="ci-text">${item.text}</div>
+          <span class="ci-tag ${tagClass}">${tagLabel}</span>
+        </div>`;
+      }).join('')}
+    </div>
+  `).join('');
+  document.getElementById('checklist-total').textContent = totalItems;
+  updateChecklistProgress(doneItems, totalItems);
+}
+
+function updateChecklistProgress(done, total) {
+  document.getElementById('checklist-done').textContent = done;
+  const pct = total ? Math.round(done/total*100) : 0;
+  document.getElementById('progress-fill').style.width = pct+'%';
+}
+
+function renderYT() {
+  document.getElementById('yt-grid').innerHTML = YT_TIPS.map(tip=>`
+    <div class="yt-card">
+      <div class="yt-icon" style="background:${tip.bg};color:${tip.color}">${tip.icon}</div>
+      <h3>${tip.title}</h3>
+      <p>${tip.body}</p>
+      <ul class="yt-tips">${tip.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+    </div>
+  `).join('');
+}
+
+function renderBookmarks() {
+  const list = document.getElementById('bookmarks-list');
+  document.getElementById('bookmark-count').textContent = bookmarks.length;
+  if(!bookmarks.length){
+    list.innerHTML=`<div class="bookmarks-empty">No saved items yet.<br/>Click 🔖 on any tool or combo.</div>`;
+    return;
+  }
+  list.innerHTML = bookmarks.map(b=>`
+    <div class="bookmark-item">
+      <div>
+        <div class="bookmark-item-name">${b.name}</div>
+        <div class="bookmark-item-type">${b.type==='tool'?'🔧 Tool':'⚡ Workflow Combo'}</div>
+      </div>
+      <button class="remove-bookmark" onclick="toggleBookmark('${b.id}','${b.name}','${b.type}')">×</button>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════════════════
+// INTERACTIONS
+// ═══════════════════════════════════════════════════════
+
+function toggleBookmark(id, name, type) {
+  const idx = bookmarks.findIndex(b=>b.id===id);
+  if(idx>-1) bookmarks.splice(idx,1);
+  else bookmarks.push({id,name,type});
+  localStorage.setItem('fc_bookmarks',JSON.stringify(bookmarks));
+  renderTools(); renderCombos(); renderBookmarks();
+}
+
+function toggleCheck(section, i) {
+  const key = section+i;
+  checklist[key] = !checklist[key];
+  localStorage.setItem('fc_checklist',JSON.stringify(checklist));
+  renderChecklist();
+}
+
+function resetChecklist() {
+  if(confirm('Reset all checklist items?')){ checklist={}; localStorage.removeItem('fc_checklist'); renderChecklist(); }
+}
+
+function setFilter(cat) {
+  activeFilter = cat;
+  renderFilterBar();
+  renderTools();
+}
+
+function handleSearch(val) {
+  currentSearch = val;
+  document.getElementById('search-clear').style.display = val ? 'block' : 'none';
+  renderTools(); renderCombos();
+}
+
+function clearSearch() {
+  document.getElementById('global-search').value = '';
+  handleSearch('');
+}
+
+function openBookmarks() {
+  renderBookmarks();
+  document.getElementById('bookmarks-overlay').classList.add('open');
+}
+function closeBookmarks() { document.getElementById('bookmarks-overlay').classList.remove('open'); }
+function closeBookmarksOnBg(e) { if(e.target===document.getElementById('bookmarks-overlay')) closeBookmarks(); }
+
+function downloadChecklist() {
+  // Opens the PDF guide we already created
+  alert('Download the full PDF guide by saving this page, or right-click → Save Page As.\n\nFor the checklist PDF, a print-friendly version will open.');
+  window.print();
+}
+
+// Active nav link on scroll
+const sections = ['start','tools','combos','checklist','youtube'];
+window.addEventListener('scroll',()=>{
+  let current = '';
+  sections.forEach(id=>{
+    const el = document.getElementById(id);
+    if(el && window.scrollY >= el.offsetTop - 80) current = id;
+  });
+  document.querySelectorAll('.nav-link').forEach(l=>{
+    l.classList.toggle('active', l.getAttribute('href')==='#'+current);
+  });
+});
+
+// ═══════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════
+renderRoadmap();
+renderFilterBar();
+renderTools();
+renderCombos();
+renderChecklist();
+renderYT();
+renderBookmarks();
+</script>
+</body>
+</html>
